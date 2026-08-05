@@ -1,34 +1,40 @@
 # EsotericaOS
 
-**Public product showcase**
+**Public product and engineering case study**
 
 EsotericaOS is a production web platform for organizing personal practice, observations, knowledge, recurring workflows, and AI-assisted reflection in one connected environment.
 
-The main application repository is private because it contains commercial code, internal product logic, deployment configuration, and operational details. This repository presents the product, architecture, development approach, and selected technical decisions without exposing the source code.
+**Live product:** https://esoterica-os.ru
 
-## Live product
+The production repository is private because it contains commercial code, infrastructure configuration, internal product logic, and operational details. This repository documents the product, architecture, development process, and selected engineering decisions without exposing the source code.
 
-https://esoterica-os.ru
+## Project at a glance
 
-## Product overview
+- developed and operated independently over 4–5 months;
+- more than 40 application routes;
+- GitHub history exceeding 220 pull requests;
+- production frontend, backend, database, AI, and infrastructure layers;
+- automated test suite exceeding 2,400 tests in recent project runs;
+- public product, authenticated application, subscription features, community tools, and marketplace workflows.
 
-EsotericaOS is built as an operating system for a long-term personal practice.
+These figures describe the repository and product as a whole. The project is built through an AI-assisted development process with human product direction, review, testing, and release decisions.
 
-The core product loop is:
+## Product loop
 
 **observe → record → connect → revisit outcomes → identify patterns → build personal knowledge**
 
-The application includes more than 40 routes and combines:
+The platform combines:
 
-- journal entries, dreams, and reflections;
-- ritual planning, completion, and outcome tracking;
-- divination and daily oracle workflows;
-- personal knowledge graphs;
-- AI-assisted guidance and interpretation;
-- astrology, numerology, timing, and symbolic systems;
+- journal entries, dreams, observations, and reflections;
+- ritual planning, practice history, and outcome tracking;
+- goals, tasks, reminders, and linked workflows;
+- divination and daily oracle experiences;
+- personal knowledge graphs and structured relations;
+- AI-assisted guidance, retrieval, and tool workflows;
+- astrology, numerology, lunar timing, and symbolic systems;
 - community, covens, mentorship, and marketplace features;
-- subscription and usage-limit infrastructure;
-- public educational and reference pages.
+- subscription, usage-limit, and payment infrastructure;
+- public educational, reference, and SEO-oriented pages.
 
 ## My role
 
@@ -37,14 +43,14 @@ I created the product concept and continue to develop and operate the platform i
 My responsibilities include:
 
 - product strategy and feature prioritization;
-- user-flow and interface design;
+- user-flow, UX, and interface decisions;
 - decomposition of complex features into implementation tasks;
 - AI-assisted development with Claude, ChatGPT, Gemini, Codex, and other tools;
-- review and testing of generated code;
-- prompt, context, memory, and tool workflow design;
-- documentation and roadmap development;
-- deployment, VPS administration, and production maintenance;
-- content, positioning, and early growth experiments.
+- code review, behavioral testing, and regression analysis;
+- prompt, context, memory, RAG, and tool-workflow design;
+- documentation, audits, and roadmap development;
+- deployment, VPS administration, database migrations, and production maintenance;
+- positioning, content, and early growth experiments.
 
 ## Technical stack
 
@@ -65,79 +71,95 @@ My responsibilities include:
 - Supabase
 - PostgreSQL
 - REST APIs
-- self-hosted infrastructure
+- self-hosted services
+- database migrations and row-level security
 
 ### AI layer
 
 - multiple LLM providers and model policies;
-- AI usage limits and task routing;
-- context assembly with privacy filtering;
-- personal memory and knowledge retrieval;
-- structured AI tools and guided workflows;
-- prompt and behavior testing.
+- retrieval-augmented generation;
+- personal memory and structured context;
+- tool calling and agent workflows;
+- task routing, quotas, and Free/PRO policies;
+- privacy filtering and server-side enforcement;
+- prompt and output-quality testing.
 
 ### Infrastructure
 
-- GitHub-based workflow;
+- GitHub pull-request workflow;
 - Linux VPS administration;
-- systemd services;
+- Docker and systemd services;
 - Vercel deployment;
-- PWA support;
-- environment and secret management.
+- PWA and push-notification infrastructure;
+- environment, secret, and production configuration management.
 
-## Selected product systems
+## Selected systems
 
-### Umbra and AI Mentor
+### Umbra
 
-The platform uses two distinct AI surfaces:
+Umbra is an AI guide and product orchestrator rather than a simple chat interface.
 
-- **Umbra** acts as a guide and orchestrator across product tools;
-- **AI Mentor** supports deeper conversational analysis.
+Its architecture includes:
 
-The AI layer can use structured personal context, memory, usage policies, and tool-specific workflows.
+- RAG over a structured knowledge base;
+- recent-conversation context and personal memory;
+- tool calling for goals, tasks, reminders, rituals, journal records, and knowledge operations;
+- several autonomy levels with confirmation and PRO gating;
+- persisted checkpoints for interrupted agent runs;
+- server-side usage, privacy, and permission checks;
+- safeguards against malformed tool directives and prompt-example leakage.
 
 ### Personal knowledge graph
 
-User records can become entities, typed relations, and evidence-backed connections. The product includes a legacy knowledge graph and an evolving Core-based graph system called Arachna.
+User records can become entities, typed relations, and evidence-backed connections. The platform includes an established knowledge graph and an evolving Core-based graph architecture.
 
-### Outcome tracking
+### Outcome and efficacy tracking
 
-Ritual sessions can be revisited and assessed later. The product can compare outcomes with contextual factors such as lunar phase, ritual type, planetary hour, mood, and repeated practice.
+Practice records can be reviewed later and compared with contextual factors such as lunar phase, ritual type, planetary hour, mood, streaks, and repeated activity. Recommendations require stronger evidence thresholds than raw correlation displays.
 
-### System time
+### 3D and interactive experiences
 
-Records can be enriched with contextual timing data, including lunar phase, planetary hour, seasonal cycle, and timezone.
+The product includes 3D altars, spatial library experiences, animated AI presence, and interactive symbolic visualizations. Mobile performance work covers device-aware rendering, model caching, GPU cleanup, fallback modes, and WebGL recovery.
 
-### Progressive product discovery
+### Public product and discovery layer
 
-The application uses progression and guided onboarding to introduce complex modules gradually instead of exposing the full system at once.
+EsotericaOS also includes public tools and content pages, per-entity URLs, sitemap generation, server-injected crawlable content, structured data, RSS, IndexNow support, and guest access to selected product experiences.
 
-## AI-assisted development workflow
+## Development workflow
 
-My development process is not based on accepting generated code without review.
+A typical feature cycle is:
 
-A typical cycle is:
+1. identify the user problem and expected result;
+2. inspect the existing architecture and constraints;
+3. split the work into product and technical tasks;
+4. provide an AI coding agent with repository context and acceptance criteria;
+5. review the implementation and architecture;
+6. run type checks, automated tests, builds, and targeted browser QA;
+7. iterate on UX, reliability, safety, and maintainability;
+8. merge through a documented pull request and observe the result in production.
 
-1. define the user problem and expected outcome;
-2. break the feature into product and technical tasks;
-3. provide project context and constraints to an AI coding agent;
-4. review the implementation and architecture;
-5. test behavior and edge cases;
-6. iterate on UX, reliability, and maintainability;
-7. deploy and observe the result in production.
+AI is used as a development multiplier. Product direction, verification, trade-offs, and release responsibility remain human-led.
 
-I use AI as a development multiplier while retaining responsibility for product decisions, verification, and release quality.
+## Selected engineering decisions
+
+- structured tool workflows instead of relying only on free-form model replies;
+- server-authoritative quotas and PRO checks for AI operations;
+- privacy boundaries around personal context and external providers;
+- graceful degradation when production migrations lag behind application code;
+- separate public showcase from private commercial source;
+- mobile-specific performance budgets for heavy 3D scenes;
+- evidence thresholds for user-facing recommendations;
+- reusable feature modules instead of continuously growing monolithic pages.
 
 ## Repository status
 
-This is a documentation-only showcase.
+This repository is documentation-only. Screenshots, architecture diagrams, and short product demonstrations will be added as the public case study evolves.
 
-The production source code remains private. I can discuss the architecture, development workflow, product decisions, and selected implementation details during an interview or technical review.
+The production source remains private. Architecture, development workflow, technical decisions, and selected implementation details can be discussed during an interview or technical review.
 
-## About the creator
+## Creator
 
-**Daniil Gorozhankin**
+**Daniil G.**  
+AI Product Builder focused on AI-assisted development, LLM workflows, product operations, rapid prototyping, and production delivery.
 
-AI Product Builder focused on AI-assisted development, rapid prototyping, product operations, LLM workflows, and production delivery.
-
-GitHub: https://github.com/chthonicdragon
+https://github.com/chthonicdragon
